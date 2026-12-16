@@ -80,7 +80,7 @@ export const listBooks = asyncHandler(async (req, res) => {
             200,
             "Books retrieved successfully",
             data,
-            paginationMeta({ page, limit, total })
+            paginationMeta( page, limit, total )
         )
     );
 });
