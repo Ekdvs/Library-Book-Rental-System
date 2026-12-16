@@ -1,1 +1,17 @@
-export const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
+export const asyncHandler = (fn) => {
+    return async (req, res, next) => {
+        try {
+            await fn(req, res, next);
+        } catch (error) {
+            console.error("❌ Controller Error:", {
+                method: req.method,
+                url: req.originalUrl,
+                message: error.message,
+                stack: error.stack
+            });
+
+            next(error);
+        }
+    };
+};

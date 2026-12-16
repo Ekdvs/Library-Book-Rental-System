@@ -1,29 +1,68 @@
+
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import { env } from "./config/env.js";
+import cookieParser from "cookie-parser";
 import morgan from "morgan";
+
+import { env } from "./config/env.js";
 import AuthRouter from "./routes/auth.routes.js";
 import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
-// cross-origin resource policy relaxed so the React app can show cover <img> from this API
-app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+// Security
 app.use(
-  cors({
-    origin: env.CLIENT_URL.split(",").map((s) => s.trim()),
-    allowedHeaders: ["Content-Type", "Authorization", "x-guest-id"],
-  })
+    helmet({
+        crossOriginResourcePolicy: {
+            policy: "cross-origin"
+        }
+    })
 );
-app.use(express.json({ limit: "100kb" }));
-if (env.NODE_ENV === "development") app.use(morgan("dev"));
 
-//difine routes
-app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+// CORS
+app.use(
+    cors({
+        origin: env.CLIENT_URL.split(",").map((s) => s.trim()),
+        credentials: true,
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization",
+            "x-guest-id"
+        ],
+        methods: [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
+        ]
+    })
+);
+
+// Body parser
+app.use(express.json({ limit: "100kb" }));
+
+// Cookie parser - IMPORTANT
+app.use(cookieParser());
+
+// Logger
+if (env.NODE_ENV === "development") {
+    app.use(morgan("dev"));
+}
+
+// Health check
+app.get("/api/health", (_req, res) => {
+    res.status(200).json({
+        status: "ok"
+    });
+});
+
+// Routes
 app.use("/api/auth", AuthRouter);
 
+// Error handling
 app.use(errorMiddleware);
-
 
 export default app;
