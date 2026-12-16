@@ -70,7 +70,9 @@ app.use("/api/cart",CartRouter);
 app.use("/api/orders", orderRouter);
 
 // Error handling
-app.use(errorMiddleware);
 app.use(notFound);
+app.use(errorHandler);
+app.use(errorMiddleware);
+
 
 export default app;

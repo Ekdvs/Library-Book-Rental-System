@@ -5,10 +5,10 @@ import { FORMATS } from "../constants.js";
 
 const generateOrderId = () => {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  //const random = randomBytes(3).toString("hex").toUpperCase();
+  const random = randomBytes(3).toString("hex").toUpperCase();
 
-  //return `ORD-${date}-${random}`;
-  return `ORD-${date}`;
+  return `ORD-${date}-${random}`;
+  //return `ORD-${date}`;
 };
 
 const orderItemSchema = new mongoose.Schema(
