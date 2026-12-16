@@ -3,6 +3,8 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import morgan from "morgan";
+import AuthRouter from "./routes/auth.routes.js";
+import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
@@ -19,6 +21,9 @@ if (env.NODE_ENV === "development") app.use(morgan("dev"));
 
 //difine routes
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.use("/api/auth", AuthRouter);
+
+app.use(errorMiddleware);
 
 
 export default app;
