@@ -1,22 +1,26 @@
 import { ApiError } from "../utils/ApiError.js";
 
-// validate({ params, query, body }) → parsed data in req.validated.{params,query,body}
-export const validate = (schemas) => (req, _res, next) => {
-  const errors = [];
-  req.validated = {};
+export const validate = (schemas) => (req, res, next) => {
+  try {
+    req.validated = {};
 
-  for (const key of ["params", "query", "body"]) {
-    if (!schemas[key]) continue;
-    const result = schemas[key].safeParse(req[key]);
-    if (result.success) {
+    for (const [key, schema] of Object.entries(schemas)) {
+      const result = schema.safeParse(req[key]);
+
+      if (!result.success) {
+        throw new ApiError(
+          400,
+          "Validation failed",
+          result.error.issues
+        );
+      }
+
       req.validated[key] = result.data;
-    } else {
-      errors.push(
-        ...result.error.issues.map((i) => ({ field: [key, ...i.path].join("."), message: i.message }))
-      );
     }
-  }
 
-  if (errors.length) return next(new ApiError(400, "Validation failed", errors));
-  next();
+    next();
+  } catch (error) {
+    console.error("Validation Middleware Error:", error);
+    next(error);
+  }
 };

@@ -35,8 +35,6 @@ const resolveUser = async (token) => {
 };
 
 export const protect = asyncHandler(async (req, res, next) => {
-    console.log("Received cookies:", req.cookies);
-console.log("JWT cookie:", req.cookies?.token ? "Found" : "Not found");
     const token = getToken(req);
 
     if (!token) {

@@ -9,7 +9,9 @@ import { env } from "./config/env.js";
 import AuthRouter from "./routes/auth.routes.js";
 import BookRouter from "./routes/book.routes.js";
 import CartRouter from "./routes/cart.routes.js";
-import { errorMiddleware } from "./middleware/errorMiddleware.js";
+import orderRouter from "./routes/order.routes.js";
+import { errorMiddleware, } from "./middleware/errorMiddleware.js";
+import { errorHandler, notFound } from "./middleware/error.js";
 
 const app = express();
 
@@ -65,8 +67,10 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", AuthRouter);
 app.use("/api/books", BookRouter);
 app.use("/api/cart",CartRouter);
+app.use("/api/orders", orderRouter);
 
 // Error handling
 app.use(errorMiddleware);
+app.use(notFound);
 
 export default app;

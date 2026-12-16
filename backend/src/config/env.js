@@ -10,6 +10,12 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default("7d"),
   RENTAL_FEE_PER_BOOK: z.coerce.number().positive().default(2),
   RENTAL_DAYS: z.coerce.number().int().positive().default(14),
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().int().default(587),
+  SMTP_SECURE: z.enum(["true", "false"]).default("false").transform((v) => v === "true"),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  EMAIL_FROM: z.string().default("Library <no-reply@library.local>"),
   
 });
 
