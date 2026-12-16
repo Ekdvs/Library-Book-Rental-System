@@ -7,6 +7,7 @@ import morgan from "morgan";
 
 import { env } from "./config/env.js";
 import AuthRouter from "./routes/auth.routes.js";
+import BookRouter from "./routes/book.routes.js";
 import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 const app = express();
@@ -61,6 +62,7 @@ app.get("/api/health", (_req, res) => {
 
 // Routes
 app.use("/api/auth", AuthRouter);
+app.use("/api/books", BookRouter);
 
 // Error handling
 app.use(errorMiddleware);
