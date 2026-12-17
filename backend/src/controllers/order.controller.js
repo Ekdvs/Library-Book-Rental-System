@@ -221,3 +221,21 @@ export const returnOrder = asyncHandler(async (req, res) => {
     })
   );
 });
+
+export const listAllOrders = asyncHandler(async (req, res) => {
+  const { page, limit, status } = req.validated.query;
+  const filter = status ? { status } : {};
+
+  const [data, total] = await Promise.all([
+    Order.find(filter)
+      .populate("user", "name email")
+      .sort({ orderDate: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Order.countDocuments(filter),
+  ]);
+
+  res.status(200).json(
+    new ApiResponse(200, "Orders retrieved successfully", data, paginationMeta({ page, limit, total }))
+  );
+});
