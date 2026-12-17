@@ -39,14 +39,14 @@ export default function App() {
           </Route>
 
           <Route element={<AdminRoute />}>
-  <Route path="/admin" element={<AdminLayout />}>
-    <Route index element={<AdminDashboard />} />
-    <Route path="books" element={<AdminBooks />} />
-    <Route path="books/new" element={<AdminBookForm />} />
-    <Route path="books/:id/edit" element={<AdminBookForm />} />
-    <Route path="orders" element={<AdminOrders />} />
-  </Route>
-</Route>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="books" element={<AdminBooks />} />
+              <Route path="books/new" element={<AdminBookForm />} />
+              <Route path="books/:id/edit" element={<AdminBookForm />} />
+              <Route path="orders" element={<AdminOrders />} />
+            </Route>
+          </Route>
 
           <Route path="*" element={<NotFound />} />
         </Routes>
