@@ -7,7 +7,7 @@ const envSchema = z.object({
   MONGO_URI: z.string().min(1, "MONGO_URI is required"),
   CLIENT_URL: z.string().default("http://localhost:5173"),
   JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters"),
-  JWT_EXPIRES_IN: z.string().default("7d"),
+  JWT_EXPIRES_IN: z.string().default("1d"),
   RENTAL_FEE_PER_BOOK: z.coerce.number().positive().default(2),
   RENTAL_DAYS: z.coerce.number().int().positive().default(14),
   SMTP_HOST: z.string().optional(),
